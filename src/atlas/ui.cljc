@@ -11,13 +11,16 @@
    "!"])
 
 (defn render-page [{:keys [city cities]}]
-  (let [{:keys [name position zoom]} city]
+  (let [{:keys [name position zoom points]} city]
     [:main.m-4
      (render-title name)
      (when position
-       (map/render-map
-        {:center position
-         :zoom (or zoom 11)}))
+       [map/marker-map
+        {:class "mb-4"
+         ::map/center position
+         ::map/zoom (or zoom 11)}
+        (for [point points]
+          [::map/marker point])])
      [:h2.text-lg.mb-2 "Choose city"]
      [:ul
       (for [city cities]
