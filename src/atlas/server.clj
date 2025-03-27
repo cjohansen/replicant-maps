@@ -18,7 +18,9 @@
         (str/replace template #"<div id=\"app\"></div>"))})
 
 (defn render-city-page [city-id]
-  [:h1 "Hello, " city-id])
+  (ui/render-page
+   {:city (first (filter (comp #{city-id} :id) data/cities))
+    :cities data/cities}))
 
 (defn handler [{:keys [uri]}]
   (cond

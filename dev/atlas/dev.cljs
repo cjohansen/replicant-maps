@@ -1,6 +1,7 @@
 (ns atlas.dev
   (:require [atlas.core :as app]
             [atlas.data :as data]
+            [atlas.progressive-enhancement :as pe]
             [atlas.ui.map :as map]))
 
 (defonce store
@@ -12,4 +13,6 @@
 
 (defn ^:dev/after-load main []
   ;; Add additional dev-time tooling here
-  (app/main store el))
+  (when el
+    (app/main store el))
+  (pe/main))

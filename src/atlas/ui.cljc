@@ -27,6 +27,8 @@
         (if (= name (:name city))
           [:li (:name city)]
           [:li
-           [:button.link
-            {:on {:click [[:store/assoc-in [:city] city]]}}
+           [:a.link
+            {:href (str "/city/" (:id city))
+             :on {:click [[:store/assoc-in [:city] city]
+                          [:event/prevent-default]]}}
             (:name city)]]))]]))

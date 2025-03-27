@@ -16,6 +16,7 @@
   (doseq [[action & args] actions]
     (case action
       :store/assoc-in (apply swap! store assoc-in args)
+      :event/prevent-default (.preventDefault e)
       (println "Unknown action" action "with arguments" args))))
 
 (defn main [store el]
