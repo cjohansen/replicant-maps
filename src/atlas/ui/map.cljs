@@ -51,7 +51,7 @@
 (defn load-mapbox [^js el api-token]
   (js/Promise.
    (fn [res]
-     (if js/window.mapboxgl
+     (if el.ownerDocument.defaultView.mapboxgl
        (res)
        (let [link (.createElement el.ownerDocument "link")
              script (.createElement el.ownerDocument "script")]
@@ -73,7 +73,7 @@
   (-> (load-mapbox node *mapbox-api-token*)
       (.then
        (fn []
-         (let [map (js/mapboxgl.Map.
+         (let [map (node.ownerDocument.defaultView.mapboxgl.Map.
                     (clj->js
                      {:container node
                       :style "mapbox://styles/mapbox/streets-v12"
